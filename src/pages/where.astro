@@ -1,0 +1,47 @@
+---
+// Rendered on the server for EACH request, so it can read request.cf.
+// No JavaScript is sent to the browser for this page.
+import Layout from '../layouts/Layout.astro';
+import sites from '../data/sites.json';
+import { findNearest } from '../lib/nearest.js';
+import { locationFromRequest } from '../lib/cfLocation.js';
+
+export const prerender = false;
+
+const where = locationFromRequest(Astro.request);
+const nearest = where ? findNearest(sites, where, 5) : [];
+const place = where ? [where.city, where.region, where.country].filter(Boolean).join(', ') : '';
+---
+<Layout>
+  <h2>Where am I?</h2>
+
+  {where ? (
+    <>
+      <p>
+        Cloudflare thinks you are near <strong>{place || 'an unnamed place'}</strong>
+        (<code>{where.lat.toFixed(4)}, {where.lon.toFixed(4)}</code>).
+      </p>
+      <p class="note">
+        This comes from your IP address, not GPS. You didn't have to click "Allow". Try it on a VPN or on your phone.
+      </p>
+
+      <h3>Nearest UN World Heritage Sites in the US</h3>
+      <table>
+        <thead><tr><th>Site</th><th>State</th><th>Miles</th></tr></thead>
+        <tbody>
+          {nearest.map((site) => (
+            <tr><td>{site.name}</td><td>{site.state}</td><td>{Math.round(site.miles)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ) : (
+    <p>Cloudflare couldn't work out where you are from this request.</p>
+  )}
+
+  <p class="note">Same data as JSON: <a href="/api/where">/api/where</a></p>
+</Layout>
+
+<style>
+  .note { color: #555; font-size: 0.9rem; }
+</style>

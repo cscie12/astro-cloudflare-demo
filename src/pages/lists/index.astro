@@ -1,0 +1,10 @@
+---
+// A static page: the form is a Vue island that talks to /api/lists.
+import Layout from '../../layouts/Layout.astro';
+import NewListForm from '../../components/NewListForm.vue';
+---
+<Layout>
+  <h2>Make a list</h2>
+  <p>Give your list a title. You'll get a link you can share with anyone.</p>
+  <NewListForm client:load />
+</Layout>

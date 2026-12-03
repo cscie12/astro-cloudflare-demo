@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+export const prerender = false;
+
+const randomNumber = Math.random();
+---
+<Layout>
+  <h2>Random Number</h2>
+  <code>{randomNumber}</code>
+</Layout>
+
+<style>
+  code { font-size: 1.2rem;}
+</style>

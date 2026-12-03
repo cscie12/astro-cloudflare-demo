@@ -1,0 +1,45 @@
+---
+const builtAt = new Date().toISOString();
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astro App</title>
+    
+  </head>
+  <body>
+    <header><h1>Astro Site</h1>
+    <nav><a href="/">Home</a> | <a href="/randomnumber/">Random Number</a> | <a href="/lists/">Lists</a> | <a href="/where/">Where am I?</a></nav></header>
+    <main><slot/></main>
+    <footer>
+      Built {builtAt} for CSCI E-12, Harvard Extension School
+    </footer>
+  </body>
+</html>
+
+
+<style is:global>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 60rem;
+        margin: 0 auto;
+        padding: 1rem;
+        line-height: 1.5;
+        color: #222;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th, td {
+        text-align: left;
+        padding: 0.4rem 0.5rem;
+        border-bottom: 1px solid #ddd;
+      }
+      footer {
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        color: #666;
+      }
+    </style>

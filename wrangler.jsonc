@@ -1,0 +1,26 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"compatibility_date": "2026-11-23",
+	"compatibility_flags": [
+		"global_fetch_strictly_public"
+	],
+	"name": "test1",
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	// The D1 database for the list app. In code it is `env.DB`.
+	// database_id is the id printed by: npx wrangler d1 create lists-db
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "lists-db",
+			"database_id": "53f33ae8-05f4-4073-96f5-ba11006fcf97",
+			"migrations_dir": "migrations"
+		}
+	]
+}

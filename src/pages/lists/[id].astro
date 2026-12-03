@@ -1,0 +1,13 @@
+---
+// Rendered on each request (not at build time), because the list ids
+// only exist in the database. The Vue island loads the list from the API.
+import Layout from '../../layouts/Layout.astro';
+import ListEditor from '../../components/ListEditor.vue';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+---
+<Layout>
+  <ListEditor client:load listId={id} />
+</Layout>
