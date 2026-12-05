@@ -10,7 +10,7 @@ const builtAt = new Date().toISOString();
   </head>
   <body>
     <header><h1>Astro Site</h1>
-    <nav><a href="/">Home</a> | <a href="/randomnumber/">Random Number</a> | <a href="/lists/">Lists</a> | <a href="/where/">Where am I?</a></nav></header>
+    <nav><a href="/">Home</a> | <a href="/randomnumber/">Random Number</a> | <a href="/where/">Where am I?</a> | <a href="/lists/">Lists</a></nav></header>
     <main><slot/></main>
     <footer>
       Built {builtAt} for CSCI E-12, Harvard Extension School
@@ -22,12 +22,19 @@ const builtAt = new Date().toISOString();
 <style is:global>
       body {
         font-family: system-ui, sans-serif;
-        max-width: 60rem;
         margin: 0 auto;
-        padding: 1rem;
+        padding: 1rem 0;
         line-height: 1.5;
         color: #222;
       }
+
+      main, footer, header h1 {
+        padding: 1rem;
+        margin: 0 auto;
+        max-width: 60rem;
+      }
+      nav { padding: 0.5rem 1rem;}
+      nav a { margin-right: 2rem;}
       table {
         width: 100%;
         border-collapse: collapse;
@@ -41,5 +48,17 @@ const builtAt = new Date().toISOString();
         margin-top: 2rem;
         font-size: 0.85rem;
         color: #666;
+        border-top: 2px #666 solid;
+      }
+      header h1 { margin-bottom: 0; margin-top: 0}
+      nav {
+        
+        background-color: #1e1e1e;
+        a:link, a:visited, a:hover, a:active {
+          color: white;
+          
+          text-decoration: none;
+        }
+        a:hover { text-decoration: underline;}
       }
     </style>

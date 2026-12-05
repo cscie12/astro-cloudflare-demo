@@ -13,8 +13,10 @@
 	"observability": {
 		"enabled": true
 	},
-	// The D1 database for the list app. In code it is `env.DB`.
-	// database_id is the id printed by: npx wrangler d1 create lists-db
+	// The D1 database for the lists app. In code it is `env.DB`.
+	// For `npm run dev` the id doesn't matter: the database is a local SQLite
+	// file in .wrangler/state/. It only matters for `wrangler deploy` and
+	// `--remote` commands, which need access to the Cloudflare account that owns it.
 	"d1_databases": [
 		{
 			"binding": "DB",
